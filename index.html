@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SURGE — Esports Marketing & Management</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0B0E11;
+    --bg-panel: #12161B;
+    --bg-panel-2: #171C22;
+    --line: #262C34;
+    --text: #EDEFF2;
+    --text-dim: #8A93A0;
+    --accent: #B14EFF;       /* violet */
+    --accent-2: #FF4D6D;     /* coral */
+    --accent-soft: rgba(177,78,255,0.12);
+    --mono: 'JetBrains Mono', monospace;
+    --display: 'Anton', sans-serif;
+    --body: 'Inter', sans-serif;
+  }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; }
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--body);
+    line-height:1.5;
+    overflow-x:hidden;
+  }
+  a{ color:inherit; text-decoration:none; }
+  .wrap{ max-width:1180px; margin:0 auto; padding:0 32px; }
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:sticky; top:0; z-index:100;
+    background:rgba(11,14,17,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{ display:flex; align-items:center; justify-content:space-between; height:72px; }
+  .logo{ font-family:var(--display); font-size:24px; letter-spacing:1px; display:flex; align-items:center; gap:8px; }
+  .logo span{ color:var(--accent); }
+  .nav-links{ display:flex; gap:36px; font-size:14px; font-weight:600; color:var(--text-dim); }
+  .nav-links a:hover{ color:var(--text); }
+  .nav-cta{
+    background:var(--accent); color:#0B0E11; font-weight:700; font-size:13px;
+    padding:10px 20px; border-radius:2px; letter-spacing:0.3px;
+  }
+  @media (max-width:768px){ .nav-links{ display:none; } }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    padding:110px 0 140px;
+    border-bottom:1px solid var(--line);
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute; top:-200px; right:-200px;
+    width:600px; height:600px; border-radius:50%;
+    background:radial-gradient(circle, var(--accent-soft) 0%, transparent 70%);
+    pointer-events:none;
+  }
+  .hero-tag{
+    font-family:var(--mono); font-size:12px; letter-spacing:2px; text-transform:uppercase;
+    color:var(--accent); display:flex; align-items:center; gap:10px; margin-bottom:24px;
+  }
+  .hero-tag::before{ content:""; width:8px; height:8px; background:var(--accent); display:inline-block; }
+  .hero h1{
+    font-family:var(--display); font-weight:400;
+    font-size:clamp(44px,7vw,92px); line-height:0.98; letter-spacing:0.5px;
+    max-width:900px; text-transform:uppercase;
+  }
+  .hero h1 em{ font-style:normal; color:transparent; -webkit-text-stroke:1.5px var(--text); }
+  .hero p.lede{
+    margin-top:28px; max-width:520px; color:var(--text-dim); font-size:17px;
+  }
+  .hero-actions{ display:flex; gap:16px; margin-top:40px; flex-wrap:wrap; }
+  .btn-primary{
+    background:var(--accent); color:#0B0E11; font-weight:700; font-size:14px;
+    padding:16px 30px; border-radius:2px; border:none; cursor:pointer;
+    transition:transform .15s ease;
+  }
+  .btn-primary:hover{ transform:translateY(-2px); }
+  .btn-ghost{
+    border:1px solid var(--line); color:var(--text); font-weight:600; font-size:14px;
+    padding:16px 30px; border-radius:2px; transition:border-color .15s ease;
+  }
+  .btn-ghost:hover{ border-color:var(--accent); }
+
+  /* stat bar */
+  .stats{
+    margin-top:90px; display:grid; grid-template-columns:repeat(4,1fr);
+    border-top:1px solid var(--line); border-left:1px solid var(--line);
+  }
+  .stat{ border-right:1px solid var(--line); border-bottom:1px solid var(--line); padding:24px 26px; }
+  .stat .num{ font-family:var(--mono); font-size:32px; font-weight:600; color:var(--accent); }
+  .stat .lbl{ font-size:12px; color:var(--text-dim); text-transform:uppercase; letter-spacing:1px; margin-top:6px; }
+  @media (max-width:768px){ .stats{ grid-template-columns:repeat(2,1fr);} }
+
+  /* ---------- SECTION HEADER ---------- */
+  .section{ padding:100px 0; border-bottom:1px solid var(--line); }
+  .eyebrow{
+    font-family:var(--mono); font-size:12px; letter-spacing:2px; text-transform:uppercase;
+    color:var(--accent-2); margin-bottom:16px;
+  }
+  .section h2{
+    font-family:var(--display); font-weight:400; text-transform:uppercase;
+    font-size:clamp(32px,4vw,52px); letter-spacing:0.5px; max-width:640px;
+  }
+  .section .sub{ color:var(--text-dim); max-width:520px; margin-top:18px; font-size:16px; }
+
+  /* ---------- SERVICES ---------- */
+  .services-grid{
+    margin-top:56px; display:grid; grid-template-columns:repeat(3,1fr); gap:1px;
+    background:var(--line); border:1px solid var(--line);
+  }
+  .service-card{
+    background:var(--bg); padding:36px 30px; position:relative; transition:background .2s ease;
+  }
+  .service-card:hover{ background:var(--bg-panel); }
+  .service-num{ font-family:var(--mono); color:var(--accent); font-size:13px; }
+  .service-card h3{ font-size:19px; margin-top:18px; margin-bottom:10px; font-weight:700; }
+  .service-card p{ color:var(--text-dim); font-size:14.5px; }
+  @media (max-width:900px){ .services-grid{ grid-template-columns:1fr; } }
+
+  /* ---------- ROSTER / TEAM ---------- */
+  .roster{ margin-top:56px; display:grid; grid-template-columns:repeat(4,1fr); gap:20px; }
+  .roster-card{
+    background:var(--bg-panel); border:1px solid var(--line); padding:22px;
+    position:relative; overflow:hidden;
+  }
+  .roster-card::after{
+    content:""; position:absolute; top:0; right:0; width:60px; height:60px;
+    background:linear-gradient(135deg, transparent 50%, var(--accent-soft) 50%);
+  }
+  .roster-avatar{
+    width:56px; height:56px; border-radius:50%;
+    background:linear-gradient(135deg, var(--accent), var(--accent-2));
+    display:flex; align-items:center; justify-content:center;
+    font-family:var(--display); font-size:20px; color:#0B0E11; margin-bottom:16px;
+  }
+  .roster-card h4{ font-size:15px; font-weight:700; }
+  .roster-card .role{ font-family:var(--mono); font-size:11px; color:var(--accent); margin-top:4px; text-transform:uppercase; letter-spacing:1px;}
+  @media (max-width:900px){ .roster{ grid-template-columns:repeat(2,1fr);} }
+
+  /* ---------- PROCESS ---------- */
+  .process{ margin-top:56px; }
+  .step{
+    display:grid; grid-template-columns:80px 1fr; gap:24px;
+    padding:26px 0; border-top:1px solid var(--line);
+  }
+  .step:last-child{ border-bottom:1px solid var(--line); }
+  .step .idx{ font-family:var(--mono); color:var(--text-dim); font-size:14px; padding-top:2px; }
+  .step h4{ font-size:18px; font-weight:700; }
+  .step p{ color:var(--text-dim); font-size:14.5px; margin-top:6px; max-width:560px; }
+
+  /* ---------- CONTACT ---------- */
+  .contact-grid{ display:grid; grid-template-columns:1fr 1fr; gap:60px; margin-top:50px; align-items:start; }
+  .contact-form{ display:flex; flex-direction:column; gap:16px; }
+  .contact-form input, .contact-form textarea{
+    background:var(--bg-panel); border:1px solid var(--line); color:var(--text);
+    padding:14px 16px; font-family:var(--body); font-size:14px; border-radius:2px;
+  }
+  .contact-form input:focus, .contact-form textarea:focus{ outline:2px solid var(--accent); border-color:var(--accent); }
+  .contact-form textarea{ min-height:110px; resize:vertical; }
+  .whatsapp-cta{
+    display:flex; align-items:center; gap:14px; background:var(--bg-panel);
+    border:1px solid var(--line); padding:20px; margin-top:24px; border-radius:2px;
+  }
+  .whatsapp-cta .icon{ width:40px; height:40px; background:#25D366; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:20px; flex-shrink:0; }
+  @media (max-width:900px){ .contact-grid{ grid-template-columns:1fr; } }
+
+  footer{ padding:40px 0; }
+  footer .wrap{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+  footer .fine{ color:var(--text-dim); font-size:13px; font-family:var(--mono); }
+
+  /* ---------- VIRTUAL ASSISTANT WIDGET ---------- */
+  #va-launcher{
+    position:fixed; bottom:26px; right:26px; z-index:200;
+    width:60px; height:60px; border-radius:50%;
+    background:var(--accent); border:none; cursor:pointer;
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 8px 24px rgba(177,78,255,0.35);
+    transition:transform .15s ease;
+  }
+  #va-launcher:hover{ transform:scale(1.06); }
+  #va-launcher svg{ width:26px; height:26px; }
+  #va-badge{
+    position:absolute; top:-4px; right:-4px; background:var(--accent-2);
+    color:#fff; font-size:10px; font-weight:700; width:18px; height:18px;
+    border-radius:50%; display:flex; align-items:center; justify-content:center;
+    font-family:var(--mono);
+  }
+  #va-panel{
+    position:fixed; bottom:100px; right:26px; z-index:200;
+    width:340px; max-height:480px; background:var(--bg-panel);
+    border:1px solid var(--line); border-radius:6px;
+    display:none; flex-direction:column; overflow:hidden;
+    box-shadow:0 20px 60px rgba(0,0,0,0.5);
+  }
+  #va-panel.open{ display:flex; }
+  .va-head{
+    background:var(--bg-panel-2); padding:16px 18px; border-bottom:1px solid var(--line);
+    display:flex; align-items:center; gap:10px;
+  }
+  .va-head .dot{ width:9px; height:9px; border-radius:50%; background:#3DDC84; box-shadow:0 0 0 3px rgba(61,220,132,0.2); }
+  .va-head .who{ font-weight:700; font-size:14px; }
+  .va-head .status{ font-size:11px; color:var(--text-dim); font-family:var(--mono); }
+  .va-close{ margin-left:auto; background:none; border:none; color:var(--text-dim); cursor:pointer; font-size:18px; }
+  #va-messages{
+    flex:1; overflow-y:auto; padding:16px; display:flex; flex-direction:column; gap:10px;
+    font-size:13.5px; max-height:280px;
+  }
+  .va-msg{ max-width:82%; padding:10px 13px; border-radius:10px; line-height:1.4; }
+  .va-msg.bot{ background:var(--bg-panel-2); border:1px solid var(--line); align-self:flex-start; border-bottom-left-radius:2px; }
+  .va-msg.user{ background:var(--accent); color:#0B0E11; align-self:flex-end; border-bottom-right-radius:2px; font-weight:600; }
+  #va-quick{ padding:10px 14px; display:flex; gap:8px; flex-wrap:wrap; border-top:1px solid var(--line); }
+  .va-chip{
+    background:transparent; border:1px solid var(--line); color:var(--text-dim);
+    font-size:11.5px; padding:7px 11px; border-radius:20px; cursor:pointer; font-family:var(--body);
+  }
+  .va-chip:hover{ border-color:var(--accent); color:var(--text); }
+  #va-input-row{ display:flex; border-top:1px solid var(--line); }
+  #va-input{
+    flex:1; background:transparent; border:none; color:var(--text); padding:14px;
+    font-size:13.5px; font-family:var(--body);
+  }
+  #va-input:focus{ outline:none; }
+  #va-send{ background:none; border:none; color:var(--accent); font-weight:700; padding:0 16px; cursor:pointer; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="logo">SUR<span>GE</span></div>
+    <div class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#roster">Team</a>
+      <a href="#process">Process</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a href="#contact" class="nav-cta">Book a Call</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-tag">Esports marketing &amp; team management</div>
+    <h1>We manage the<br>grind so you can<br><em>win</em> the game.</h1>
+    <p class="lede">SURGE runs marketing, socials, and day-to-day management for esports teams, streamers, and gaming brands — so your name grows while you stay focused on the game.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Get a free audit</a>
+      <a href="#services" class="btn-ghost">See what we do</a>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="num">40+</div><div class="lbl">Creators &amp; teams managed</div></div>
+      <div class="stat"><div class="num">6.2M</div><div class="lbl">Monthly reach generated</div></div>
+      <div class="stat"><div class="num">120+</div><div class="lbl">Campaigns delivered</div></div>
+      <div class="stat"><div class="num">24/7</div><div class="lbl">Support &amp; monitoring</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="services">
+  <div class="wrap">
+    <div class="eyebrow">What we do</div>
+    <h2>Full-stack support for your gaming brand</h2>
+    <p class="sub">From socials to sponsorship deals — pick a service or bundle them all.</p>
+
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-num">01</div>
+        <h3>Social Media Management</h3>
+        <p>Content calendars, posting, community replies, and growth strategy across Instagram, YouTube, TikTok, and X.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">02</div>
+        <h3>Team &amp; Player Management</h3>
+        <p>Scheduling, roster admin, tournament coordination, and day-to-day operations handled for you.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">03</div>
+        <h3>Brand &amp; Sponsorship Deals</h3>
+        <p>We find, pitch, and negotiate partnerships that fit your audience and don't feel forced.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">04</div>
+        <h3>Content Production</h3>
+        <p>Thumbnails, edits, highlight reels, and short-form clips built to actually get watched.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">05</div>
+        <h3>Paid Campaigns</h3>
+        <p>Targeted ad campaigns for tournaments, merch drops, and channel growth with clear reporting.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">06</div>
+        <h3>Website &amp; Digital Presence</h3>
+        <p>A home base for your brand — this site is an example of what we build for clients.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="roster">
+  <div class="wrap">
+    <div class="eyebrow">The squad behind you</div>
+    <h2>Who's on your account</h2>
+    <p class="sub">A dedicated pod, not a call center. Same faces every time.</p>
+
+    <div class="roster">
+      <div class="roster-card">
+        <div class="roster-avatar">RK</div>
+        <h4>Account Lead</h4>
+        <div class="role">Strategy</div>
+      </div>
+      <div class="roster-card">
+        <div class="roster-avatar">SM</div>
+        <h4>Social Manager</h4>
+        <div class="role">Content</div>
+      </div>
+      <div class="roster-card">
+        <div class="roster-avatar">ED</div>
+        <h4>Editor</h4>
+        <div class="role">Production</div>
+      </div>
+      <div class="roster-card">
+        <div class="roster-avatar">BD</div>
+        <h4>Partnerships</h4>
+        <div class="role">Sponsorship</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="process">
+  <div class="wrap">
+    <div class="eyebrow">How it starts</div>
+    <h2>From first message to launch</h2>
+
+    <div class="process">
+      <div class="step">
+        <div class="idx">01</div>
+        <div><h4>Free audit</h4><p>We look at your current socials and presence, and tell you exactly what's holding growth back.</p></div>
+      </div>
+      <div class="step">
+        <div class="idx">02</div>
+        <div><h4>Custom plan</h4><p>You get a plan built around your game, your audience, and your goals — no generic packages.</p></div>
+      </div>
+      <div class="step">
+        <div class="idx">03</div>
+        <div><h4>We run it</h4><p>Our team takes over the day-to-day — content, scheduling, outreach — while you stay in the loop.</p></div>
+      </div>
+      <div class="step">
+        <div class="idx">04</div>
+        <div><h4>You grow</h4><p>Monthly reporting shows what moved and why, so you always know where things stand.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="contact">
+  <div class="wrap">
+    <div class="eyebrow">Let's talk</div>
+    <h2>Ready to hand off the grind?</h2>
+    <p class="sub">Tell us about your team or channel and we'll come back with a free audit.</p>
+
+    <div class="contact-grid">
+      <form class="contact-form" onsubmit="event.preventDefault(); alert('Demo form — connect this to email or WhatsApp in the live version.');">
+        <input type="text" placeholder="Your name" required>
+        <input type="text" placeholder="Team / channel name">
+        <input type="email" placeholder="Email" required>
+        <textarea placeholder="What do you need help with?"></textarea>
+        <button type="submit" class="btn-primary" style="align-self:flex-start;">Send message</button>
+      </form>
+      <div>
+        <div class="whatsapp-cta">
+          <div class="icon">💬</div>
+          <div>
+            <div style="font-weight:700; font-size:14px;">Prefer WhatsApp?</div>
+            <div style="color:var(--text-dim); font-size:13px; margin-top:2px;">Chat with us directly — usually reply within the hour.</div>
+          </div>
+        </div>
+        <div class="whatsapp-cta">
+          <div class="icon" style="background:var(--accent);">🎮</div>
+          <div>
+            <div style="font-weight:700; font-size:14px;">Or use the assistant</div>
+            <div style="color:var(--text-dim); font-size:13px; margin-top:2px;">Tap the chat bubble bottom-right for instant answers.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="logo" style="font-size:18px;">SUR<span>GE</span></div>
+    <div class="fine">DEMO SITE — BUILT FOR CLIENT REVIEW</div>
+  </div>
+</footer>
+
+<!-- Virtual Assistant Widget -->
+<button id="va-launcher" aria-label="Open chat assistant">
+  <span id="va-badge">1</span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="#0B0E11" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+  </svg>
+</button>
+
+<div id="va-panel">
+  <div class="va-head">
+    <div class="dot"></div>
+    <div>
+      <div class="who">SURGE Assistant</div>
+      <div class="status">Usually replies instantly</div>
+    </div>
+    <button class="va-close" onclick="toggleVA(false)">✕</button>
+  </div>
+  <div id="va-messages">
+    <div class="va-msg bot">Hey 👋 I'm the SURGE assistant. Ask me about services, pricing, or how to get started — or tap a quick option below.</div>
+  </div>
+  <div id="va-quick">
+    <button class="va-chip" data-q="services">Services</button>
+    <button class="va-chip" data-q="pricing">Pricing</button>
+    <button class="va-chip" data-q="start">How to start</button>
+    <button class="va-chip" data-q="human">Talk to a human</button>
+  </div>
+  <div id="va-input-row">
+    <input id="va-input" type="text" placeholder="Type a question...">
+    <button id="va-send">Send</button>
+  </div>
+</div>
+
+<script>
+  const launcher = document.getElementById('va-launcher');
+  const panel = document.getElementById('va-panel');
+  const badge = document.getElementById('va-badge');
+  const messages = document.getElementById('va-messages');
+  const input = document.getElementById('va-input');
+  const sendBtn = document.getElementById('va-send');
+
+  function toggleVA(force){
+    const open = force !== undefined ? force : !panel.classList.contains('open');
+    panel.classList.toggle('open', open);
+    if(open) badge.style.display = 'none';
+  }
+  launcher.addEventListener('click', () => toggleVA());
+
+  const FAQ = {
+    services: "We handle social media management, team/player management, sponsorship deals, content production, paid campaigns, and websites — you can pick individual services or a full bundle.",
+    pricing: "Pricing depends on scope — a solo streamer package looks different from a full team. Share your channel/team size and we'll send a custom quote, no fixed pricing page needed.",
+    start: "Easiest way: fill the contact form above or message us on WhatsApp with your team/channel name. We'll do a free audit and come back with a plan within a couple of days.",
+    human: "Sure — I'll flag this chat for our team. You can also message us directly on WhatsApp using the button above for a faster reply.",
+    default: "Good question — I'll pass that to the team for a proper answer. Meanwhile, you can ask about services, pricing, or how to get started."
+  };
+
+  function addMsg(text, who){
+    const div = document.createElement('div');
+    div.className = 'va-msg ' + who;
+    div.textContent = text;
+    messages.appendChild(div);
+    messages.scrollTop = messages.scrollHeight;
+  }
+
+  function botReply(userText){
+    const t = userText.toLowerCase();
+    let key = 'default';
+    if(t.includes('service') || t.includes('what do you do') || t.includes('offer')) key = 'services';
+    else if(t.includes('price') || t.includes('cost') || t.includes('charge')) key = 'pricing';
+    else if(t.includes('start') || t.includes('begin') || t.includes('sign up')) key = 'start';
+    else if(t.includes('human') || t.includes('agent') || t.includes('person') || t.includes('talk to')) key = 'human';
+    setTimeout(() => addMsg(FAQ[key], 'bot'), 500);
+  }
+
+  document.querySelectorAll('.va-chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      const q = chip.dataset.q;
+      const labelMap = {services:'What services do you offer?', pricing:'How much do you charge?', start:'How do I get started?', human:'Can I talk to a human?'};
+      addMsg(labelMap[q], 'user');
+      setTimeout(() => addMsg(FAQ[q], 'bot'), 500);
+    });
+  });
+
+  function submitInput(){
+    const val = input.value.trim();
+    if(!val) return;
+    addMsg(val, 'user');
+    botReply(val);
+    input.value = '';
+  }
+  sendBtn.addEventListener('click', submitInput);
+  input.addEventListener('keydown', e => { if(e.key === 'Enter') submitInput(); });
+</script>
+
+</body>
+</html>
